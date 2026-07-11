@@ -33,14 +33,33 @@ A transaction is marked **Flagged** if it triggers one or more rules, along with
 
 ## 🚀 Getting Started
 
-\`\`\`bash
+```bash
+# 1. Clone the repository
 git clone https://github.com/SANTHU-576/fraud-detection-system.git
 cd fraud-detection-system
+
+# 2. Install dependencies
 pip install -r requirements.txt
+
+# 3. Run the app
 python app.py
-\`\`\`
+```
 
 Then open `http://127.0.0.1:5000` in your browser.
+
+## 📁 Project Structure
+
+```
+fraud-detection-system/
+├── app.py                     # Flask app + fraud detection logic
+├── requirements.txt
+├── templates/
+│   ├── base.html               # Shared layout & styling
+│   ├── dashboard.html          # Main dashboard
+│   ├── add_transaction.html    # Add transaction form
+│   └── detail.html             # Transaction detail / flag reasons
+└── README.md
+```
 
 ## 📌 Future Improvements
 
