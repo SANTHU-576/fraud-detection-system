@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Add Transaction - Fraud Detection System{% endblock %}
+{% block content %}
+
+<a href="{{ url_for('dashboard') }}" class="back-link">&larr; Back to Dashboard</a>
+
+<h2 style="margin-bottom: 16px;">Add New Transaction</h2>
+
+<form method="POST">
+  <label for="account">Account ID</label>
+  <input type="text" id="account" name="account" placeholder="e.g. AC1005" required>
+
+  <label for="amount">Amount (₹)</label>
+  <input type="number" id="amount" name="amount" placeholder="e.g. 15000" required>
+
+  <label for="location">Location</label>
+  <input type="text" id="location" name="location" placeholder="e.g. Amalapuram" required>
+
+  <label for="time">Time (24hr HH:MM)</label>
+  <input type="time" id="time" name="time" required>
+
+  <div style="margin-top: 20px;">
+    <button type="submit" class="btn">Submit &amp; Analyze</button>
+  </div>
+</form>
+
+{% endblock %}

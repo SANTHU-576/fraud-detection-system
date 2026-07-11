@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - Fraud Detection System{% endblock %}
+{% block content %}
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="label">Total Transactions</div>
+    <div class="value">{{ stats.total }}</div>
+  </div>
+  <div class="stat-card danger">
+    <div class="label">Flagged</div>
+    <div class="value">{{ stats.flagged }}</div>
+  </div>
+  <div class="stat-card safe">
+    <div class="label">Clean</div>
+    <div class="value">{{ stats.clean }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="label">Flag Rate</div>
+    <div class="value">{{ stats.flag_rate }}%</div>
+  </div>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Account</th>
+      <th>Amount</th>
+      <th>Location</th>
+      <th>Time</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for t in transactions %}
+    <tr class="{{ 'flagged' if t.flagged else '' }}" onclick="window.location='{{ url_for('transaction_detail', txn_id=t.id) }}'" style="cursor:pointer;">
+      <td>#{{ t.id }}</td>
+      <td>{{ t.account }}</td>
+      <td>₹{{ "{:,}".format(t.amount) }}</td>
+      <td>{{ t.location }}</td>
+      <td>{{ t.time }}</td>
+      <td>
+        {% if t.flagged %}
+          <span class="badge flagged">⚠ Flagged</span>
+        {% else %}
+          <span class="badge clean">✓ Clean</span>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<div style="margin-top: 20px;">
+  <a href="{{ url_for('add_transaction') }}" class="btn">+ Add New Transaction</a>
+</div>
+
+{% endblock %}

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Fraud Detection System{% endblock %}</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f4f6f9;
+      color: #1e2530;
+    }
+    nav {
+      background: #1a1f2e;
+      color: white;
+      padding: 18px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    nav h1 { font-size: 20px; font-weight: 600; }
+    nav a {
+      color: #cbd5e1;
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    nav a:hover { color: white; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 32px 24px; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .stat-card {
+      background: white;
+      border-radius: 10px;
+      padding: 18px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    .stat-card .label { font-size: 12px; color: #6b7280; text-transform: uppercase; letter-spacing: 0.5px; }
+    .stat-card .value { font-size: 26px; font-weight: 700; margin-top: 6px; }
+    .stat-card.danger .value { color: #dc2626; }
+    .stat-card.safe .value { color: #16a34a; }
+
+    table { width: 100%; border-collapse: collapse; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    th, td { padding: 12px 16px; text-align: left; font-size: 14px; }
+    th { background: #1a1f2e; color: white; font-weight: 600; }
+    tr.flagged { background: #fef2f2; }
+    tr:not(.flagged):hover { background: #f8fafc; }
+    tr.flagged:hover { background: #fee2e2; }
+
+    .badge { padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+    .badge.flagged { background: #fecaca; color: #991b1b; }
+    .badge.clean { background: #bbf7d0; color: #166534; }
+
+    .btn {
+      display: inline-block;
+      background: #1a1f2e;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+    }
+    .btn:hover { background: #2d3548; }
+
+    form { background: white; padding: 24px; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); max-width: 480px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; margin-top: 14px; }
+    input, select { width: 100%; padding: 9px 12px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 14px; }
+
+    .reason-list { margin-top: 8px; padding-left: 18px; }
+    .reason-list li { font-size: 13px; color: #991b1b; margin-bottom: 4px; }
+    .back-link { display: inline-block; margin-bottom: 16px; color: #4b5563; text-decoration: none; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <h1>🛡️ Fraud Detection System</h1>
+    <div>
+      <a href="{{ url_for('dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('add_transaction') }}">Add Transaction</a>
+    </div>
+  </nav>
+  <div class="container">
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html>
